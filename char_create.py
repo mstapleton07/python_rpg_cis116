@@ -1,10 +1,13 @@
 """
-file name: char_creat.py
+file name: char_create.py
 author: Michael Stapleton
 class: CIS 116
 description: This is the start of a character creation system for our text based rpg. This might be merged into a
 larger file with other code, but I am just trying to flesh something out in these 4 days we have left to develop this.
-May God help us.
+This is assumed to be the starting process within the program, welcoming the players to the game. It then gather's the player names and guides them through
+character creation by asking them what role they want to be within the campaign. When they choose an option, the base stats that are attributed to the
+Player class get modified per data from the role dictionary. At the current moment, I am not aware if the stats of each Player object(which are stored
+in a dictionary) can be accessed, but I know that I am able to create a maximum of 4 individual player objects.
 """
 class Player: #Basic Stats for Humans, and defines a player object that we can call stats from. Not currently in use.
     Name = ""
@@ -16,6 +19,8 @@ class Player: #Basic Stats for Humans, and defines a player object that we can c
     stealth = 10
     speed = 10
     luck = 10
+
+
 
 
 def num_players(players): #Function to gather how many characters can be controled and adds them to a dictionary
@@ -53,21 +58,23 @@ def role_buffs(p, roles, players): #Function to apply any buffs or debufs by rol
 
     #finalize stats for the new player.
     p_new.Name = p
+    print(p_new.Name)
     p_new.hp += roles[r]['hp_boost']
+    print(p_new.hp)
     p_new.magic += roles[r]['mg_boost']
+    print(p_new.magic)
     p_new.strength += roles[r]['str_boost']
+    print(p_new.strength)
     p_new.defense += roles[r]['def_boost']
+    print(p_new.defense)
     p_new.stealth += roles[r]['stealth_boost']
+    print(p_new.strength)
     p_new.speed += roles[r]['spd_boost']
+    print(p_new.speed)
     p_new.luck += roles[r]['lk_boost']
+    print(p_new.luck)
 
     players[p] = p_new #adds new player to the players dictionary. Need to remember how to display the information, but I am currently too tired to try.
-
-
-
-
-
-
 
 def main(): #This is gonna be an interesting start. Just starting to define classes and stuff like that.
     roles = { #Gonna add stat modifiers that are applied to the basic Player Class stats.
@@ -84,9 +91,7 @@ def main(): #This is gonna be an interesting start. Just starting to define clas
 
     for p in players: #Creates Player information for each player.
         role_buffs(p, roles, players)
-
-
-    print(players) #Test print statement used to test num_players() functionality. Does not currently display any Player stats, just the object ID.
-    #I need to touch up on how Classes work.
+        print(players[p]) #TODO: Rewrite Player class so that you can access individual stats, uncertain if stats can be accessed.
+    
 
 main() #This is gonna be a wild ride to get done in 4 days.
