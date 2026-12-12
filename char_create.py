@@ -10,17 +10,24 @@ Player class get modified per data from the role dictionary. At the current mome
 in a dictionary) can be accessed, but I know that I am able to create a maximum of 4 individual player objects.
 """
 class Player: #Basic Stats for Humans, and defines a player object that we can call stats from. Not currently in use.
-    Name = ""
-    Level = 1
-    hp = 20
-    magic = 10
-    strength = 10
-    defense = 5
-    stealth = 10
-    speed = 10
-    luck = 10
+    def __init__(self, name, role, hp_boost, mg_boost, str_boost, def_boost, stealth_boost, spd_boost, lk_boost):
+        #using init to make player declaration simpler
+        self.name = name
+        self.level = 1
+        self.role = role
+        self.hp = 20 + int(hp_boost)
+        self.magic = 10 + int(mg_boost)
+        self.strength = 10 + int(str_boost)
+        self.defense = 5 + int(def_boost)
+        self.stealth = 10 + int(stealth_boost)
+        self.speed = 10 + int(spd_boost)
+        self.luck = 10 + int(lk_boost)
 
+    def __str__(self):
+        return f'Name: \"{self.name}\"\nRole: {self.role}\nHealth: {self.hp}\nStrength: {self.strength}\nDefense: {self.defense}\nStealth: {self.stealth}\nSpeed: {self.speed}\nLuck: {self.luck}\n'
 
+    def announce_player(self):
+        print(f"{self.name} has entered the battlefield!")
 
 
 def num_players(players): #Function to gather how many characters can be controled and adds them to a dictionary
@@ -45,7 +52,8 @@ def role_buffs(p, roles, players): #Function to apply any buffs or debufs by rol
         print("Invalid Option, Please choose from options 1 through 4.")
         role = int(input(f"Select {p}'s role: 1. Warrior, 2. Wizard, 3. Rogue, 4. Bard (Plese enter number option) "))
 
-    p_new = Player() #creation of a player object.
+    #p_new = Player() #creation of a player object.
+    #commenting out above line- only one establishment is needed.
 
     if role == 1:
         r = 'warrior'
@@ -57,24 +65,25 @@ def role_buffs(p, roles, players): #Function to apply any buffs or debufs by rol
         r = 'bard'
 
     #finalize stats for the new player.
-    p_new.Name = p
-    print(p_new.Name)
-    p_new.hp += roles[r]['hp_boost']
-    print(p_new.hp)
-    p_new.magic += roles[r]['mg_boost']
-    print(p_new.magic)
-    p_new.strength += roles[r]['str_boost']
-    print(p_new.strength)
-    p_new.defense += roles[r]['def_boost']
-    print(p_new.defense)
-    p_new.stealth += roles[r]['stealth_boost']
-    print(p_new.strength)
-    p_new.speed += roles[r]['spd_boost']
-    print(p_new.speed)
-    p_new.luck += roles[r]['lk_boost']
-    print(p_new.luck)
+    # p_new.Name = p
+    # p_new.hp += roles[r]['hp_boost']
+    # p_new.magic += roles[r]['mg_boost']
+    # p_new.strength += roles[r]['str_boost']
+    # p_new.defense += roles[r]['def_boost']
+    # p_new.stealth += roles[r]['stealth_boost']
+    # p_new.speed += roles[r]['spd_boost']
+    # p_new.luck += roles[r]['lk_boost']
+
+    #simplified code, uses init function in class to construct all character modifications in one line.
+    p_new = Player(p, r, roles[r]['hp_boost'], roles[r]['mg_boost'], roles[r]['str_boost'], roles[r]['def_boost'], roles[r]['stealth_boost'], roles[r]['spd_boost'], roles[r]['lk_boost'])
 
     players[p] = p_new #adds new player to the players dictionary. Need to remember how to display the information, but I am currently too tired to try.
+
+
+
+
+
+
 
 def main(): #This is gonna be an interesting start. Just starting to define classes and stuff like that.
     roles = { #Gonna add stat modifiers that are applied to the basic Player Class stats.
@@ -91,7 +100,11 @@ def main(): #This is gonna be an interesting start. Just starting to define clas
 
     for p in players: #Creates Player information for each player.
         role_buffs(p, roles, players)
-        print(players[p]) #TODO: Rewrite Player class so that you can access individual stats, uncertain if stats can be accessed.
+
+    for player in players:
+        print(players[player])
+     #Test print statement used to test num_players() functionality. Does not currently display any Player stats, just the object ID.
+    #I need to touch up on how Classes work.
     
 
 main() #This is gonna be a wild ride to get done in 4 days.
